@@ -1,0 +1,26 @@
+```yaml
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: tax-calculator-pipeline
+spec:
+  workspaces:
+    - name: shared-workspace
+
+  tasks:
+    - name: npminstall
+      taskRef:
+        name: npm
+
+    - name: tests
+      runAfter:
+        - npminstall
+      taskRef:
+        name: jasmine
+
+    - name: build
+      runAfter:
+        - tests
+      taskRef:
+        name: buildah
+```
