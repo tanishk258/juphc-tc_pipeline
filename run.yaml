@@ -1,0 +1,19 @@
+```yaml
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+
+metadata:
+  name: tax-calculator-run
+
+spec:
+  pipelineRef:
+    name: tax-calculator-pipeline
+
+  params:
+    - name: repo-url
+      value: https://github.com/tanishk258/juphc-tc_pipeline
+
+  workspaces:
+    - name: shared-workspace
+      emptyDir: {}
+```
